@@ -22,3 +22,11 @@ export function MailMark({ className = '' }) {
     </svg>
   )
 }
+
+export function Chevron({ className = '' }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} aria-hidden="true" {...base}>
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  )
+}
