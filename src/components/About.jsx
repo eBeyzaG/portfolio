@@ -39,17 +39,19 @@ export default function About() {
                       <span className="label text-ink-3">{job.period}</span>
                     </div>
                     <p className="mt-1 text-base font-medium text-ink-2">{job.org}</p>
-                    <ul className="mt-4 space-y-2.5">
-                      {job.points.map((point) => (
-                        <li
-                          key={point}
-                          className="relative pl-5 text-[0.9375rem] leading-relaxed text-ink-2"
-                        >
-                          <span className="absolute top-[0.65em] left-0 h-1 w-1 rounded-full bg-ink-3" />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
+                    {job.points.length > 0 && (
+                      <ul className="mt-4 space-y-2.5">
+                        {job.points.map((point) => (
+                          <li
+                            key={point}
+                            className="relative pl-5 text-[0.9375rem] leading-relaxed text-ink-2"
+                          >
+                            <span className="absolute top-[0.65em] left-0 h-1 w-1 rounded-full bg-ink-3" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 ))}
               </div>

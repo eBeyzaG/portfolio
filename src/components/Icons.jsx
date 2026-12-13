@@ -30,3 +30,11 @@ export function Chevron({ className = '' }) {
     </svg>
   )
 }
+
+export function ArrowLeft({ className = '' }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} aria-hidden="true" {...base}>
+      <path d="M10 3 5 8l5 5M5 8h7" />
+    </svg>
+  )
+}

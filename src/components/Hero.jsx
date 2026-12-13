@@ -1,12 +1,6 @@
-import { profile, apps, research } from '../data/content'
+import { profile } from '../data/content'
 import { ArrowUpRight, MailMark } from './Icons'
 import Reveal from './Reveal'
-
-const stats = [
-  { value: String(research.length), label: 'Papers' },
-  { value: String(apps.length), label: 'Apps' },
-  { value: 'MSc', label: 'Degree' },
-]
 
 export default function Hero() {
   return (
@@ -32,7 +26,10 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="display mt-7 text-[clamp(3.25rem,13vw,9.5rem)] text-ink">
+          <h1
+            className="display mt-7 text-[clamp(3.25rem,13vw,9.5rem)] text-ink"
+            style={{ lineHeight: 1.04 }}
+          >
             Beyza
             <br />
             <span className="text-ink-2">Gürer</span>
@@ -74,19 +71,6 @@ export default function Hero() {
               </a>
             ))}
           </div>
-        </Reveal>
-
-        <Reveal delay={320}>
-          <dl className="mt-14 grid max-w-md grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
-            {stats.map((stat) => (
-              <div key={stat.label} className="bg-card px-4 py-5 sm:px-5">
-                <dt className="label text-ink-3">{stat.label}</dt>
-                <dd className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </Reveal>
       </div>
     </section>

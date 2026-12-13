@@ -1,9 +1,9 @@
 export const profile = {
   name: 'Beyza Gürer',
-  role: 'Computer vision researcher and mobile developer',
+  role: 'AI engineer, researcher and developer',
   location: 'İstanbul, Türkiye',
   intro:
-    'I work on deep learning for remote sensing, assessing building damage from satellite and drone imagery after earthquakes. Alongside the research, I design and ship iOS and Android apps on my own.',
+    'I am a computer vision researcher working on deep learning for remote sensing, assessing earthquake damage from satellite and drone imagery, with work published in Remote Sensing and at IEEE SIU. Alongside the research I work with LLMs, ship my own iOS and Android apps, and am training in cyber security.',
   email: 'ebeyzagurer@gmail.com',
   github: 'https://github.com/eBeyzaG',
   githubHandle: 'eBeyzaG',
@@ -14,9 +14,46 @@ export const profile = {
   ],
 }
 
+// Skill tracks. Every item in apps, research and projects lists the tracks it
+// belongs to; the Work section filters by them. A track's id is also its URL
+// hash, so https://ebeyzag.github.io/portfolio/#security opens that track.
+export const tracks = [
+  {
+    id: 'cv',
+    label: 'Computer Vision',
+    blurb:
+      'Peer-reviewed work on deep learning for post-disaster remote sensing, and the thesis it grew out of.',
+  },
+  {
+    id: 'ai',
+    label: 'AI & LLMs',
+    blurb:
+      'LLM evaluation and prompting, fine-tuning language models, and the machine learning underneath.',
+  },
+  {
+    id: 'neuro',
+    label: 'Neuroscience',
+    blurb:
+      'Group research in computational neuroscience, analysing neural recordings and clinical datasets.',
+  },
+  {
+    id: 'security',
+    label: 'Cyber Security',
+    blurb:
+      'Cryptography built from scratch and then attacked, and a weekly log of hands-on security training.',
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile',
+    blurb:
+      'Products I design, build and publish end to end, from the model on the device to the App Store listing.',
+  },
+]
+
 export const apps = [
   {
     id: 'onomi',
+    tracks: ['mobile', 'cv'],
     name: 'Onomi',
     tagline: 'Learn English by pointing your camera at the world',
     category: 'Education',
@@ -35,6 +72,7 @@ export const apps = [
   },
   {
     id: 'att',
+    tracks: ['mobile'],
     name: 'att',
     tagline: 'Share files with people nearby, without swapping contacts',
     category: 'Utilities',
@@ -58,6 +96,7 @@ export const apps = [
   },
   {
     id: 'ajrup',
+    tracks: ['mobile'],
     name: 'AjrUp',
     tagline: 'A habit tracker for daily worship',
     category: 'Lifestyle',
@@ -79,6 +118,7 @@ export const apps = [
 export const research = [
   {
     id: 'insta-bda',
+    tracks: ['cv'],
     type: 'Journal article',
     title:
       'Insta-BDA: Instance-Aware Building Damage Assessment and Counting via Foundation Model Fusion',
@@ -101,6 +141,7 @@ export const research = [
   },
   {
     id: 'siu-2024',
+    tracks: ['cv'],
     type: 'Conference paper',
     title:
       'Damaged Building Detection from Post-Earthquake Drone Images Using Deep Learning',
@@ -119,6 +160,7 @@ export const research = [
   },
   {
     id: 'msc-thesis',
+    tracks: ['cv'],
     type: 'MSc thesis',
     title:
       'Building Damage Assessment From Post-Earthquake Drone Images Using Deep Learning Based Segmentation Methods: The Case of the February 6, 2023 Türkiye Earthquakes',
@@ -132,17 +174,101 @@ export const research = [
   },
 ]
 
+// Smaller projects and course work, shown as cards in the Work section.
+export const projects = [
+  {
+    id: 'ppmi-sleep',
+    tracks: ['neuro'],
+    name: 'Parkinson’s (PPMI) group project',
+    context: 'PPMI & Neuromatch partner project · in progress',
+    year: '2026',
+    tags: ['PPMI', 'Neuromatch'],
+    links: [],
+  },
+  {
+    id: 'neuro-novelty',
+    tracks: ['neuro'],
+    name: 'SST and VIP interneuron responses to image novelty',
+    context: 'Neuromatch Academy · group project',
+    year: '2026',
+    description:
+      'Analysed neural recordings from mouse visual cortex (Allen Brain Observatory) during an image change-detection task, comparing how SST and VIP inhibitory interneurons respond to novel versus familiar stimuli, and the correlation between their activity.',
+    tags: ['Allen Brain Observatory', 'SST & VIP interneurons', 'Neural data analysis'],
+    links: [],
+  },
+  {
+    id: 'security-blog',
+    tracks: ['security'],
+    name: 'Cyber security learning log',
+    context: 'Coderspace Cyber Security School',
+    year: '2026',
+    description:
+      'A weekly write-up of the program: what the material covered, what I built or broke, and what I had to go back and reread. It started with network fundamentals and a FortiGate firewall set up in VMware.',
+    tags: ['Networking', 'FortiGate', 'Firewalls'],
+    links: [{ label: 'Read the blog', href: 'blog/', internal: true }],
+  },
+  {
+    id: 'des-rsa',
+    tracks: ['security'],
+    name: 'DES + RSA, built and broken',
+    context: 'MSc cryptography project',
+    year: '2023',
+    description:
+      'DES and RSA implemented from scratch in Python with a PyQt5 GUI, followed by an analysis of the weaknesses in the scheme set by the assignment: a factorable modulus, deterministic per-symbol RSA that a 16-entry lookup table reverses, and a case where a cube root recovers the plaintext without the key.',
+    tags: ['Python', 'Cryptography', 'Cryptanalysis'],
+    links: [{ label: 'GitHub', href: 'https://github.com/eBeyzaG/DES-RSA-Hybrid-Encryption' }],
+  },
+  {
+    id: 'badusb',
+    tracks: ['security'],
+    name: 'BadUSB keystroke injection',
+    context: 'Hardware security project',
+    description:
+      'An Arduino-based USB Rubber Ducky that registers as a keyboard and runs a keystroke payload the moment it is plugged in. A trusted-looking USB stick can act on a machine with no user input, the kind of attack endpoint USB-device controls are meant to stop.',
+    tags: ['Arduino', 'USB HID', 'Rubber Ducky'],
+    links: [],
+  },
+  {
+    id: 'incident-time',
+    tracks: ['ai', 'security'],
+    name: 'IT incident resolution time prediction',
+    context: 'MSc machine learning project',
+    year: '2022',
+    description:
+      'Cleaned a 141k-event service-desk incident log and compared six models for predicting resolution time, measured against a majority-class baseline that most of them failed to beat.',
+    tags: ['scikit-learn', 'pandas', 'Incident data'],
+    links: [{ label: 'GitHub', href: 'https://github.com/eBeyzaG/Incident-Resolution-Time-Prediction' }],
+  },
+  {
+    id: 'turkish-gpt2',
+    tracks: ['ai'],
+    name: 'Turkish tech-support Q&A with GPT-2',
+    context: 'MSc computational semantics project',
+    year: '2023',
+    description:
+      'Built a Turkish Q&A dataset from scratch with a web scraper and fine-tuned a Turkish GPT-2 on it. A larger training set raised the hand-scored answer quality, but noisy data turned out to be the real limit.',
+    tags: ['Hugging Face', 'GPT-2', 'Fine-tuning', 'Web scraping'],
+    links: [{ label: 'GitHub', href: 'https://github.com/eBeyzaG/Turkish-GPT2-Tech-QA' }],
+  },
+  {
+    id: 'adabelief',
+    tracks: ['ai'],
+    name: 'AdaBelief optimizer',
+    context: 'MSc advanced optimization project',
+    year: '2023',
+    description:
+      'Implemented the AdaBelief update rule in NumPy and as a PyTorch optimizer, then trained ResNet on CIFAR-10 to 88% test accuracy in 21 epochs.',
+    tags: ['PyTorch', 'NumPy', 'Optimization'],
+    links: [{ label: 'GitHub', href: 'https://github.com/eBeyzaG/AdaBelief-From-Scratch' }],
+  },
+]
+
 export const experience = [
   {
     role: 'AI Researcher',
     org: 'Al Jazeera Media Network',
     period: 'Sept 2025 – Mar 2026',
-    points: [
-      'Researched state-of-the-art deep learning architectures for satellite image analysis, focused on building damage detection.',
-      'Trained, fine-tuned and evaluated computer vision models on annotated geospatial datasets.',
-      'Built REST APIs to serve trained models, with a frontend for prototype demonstration and internal testing.',
-      'Annotated and curated raw imagery to construct the training dataset.',
-    ],
+    points: [],
   },
   {
     role: 'Researcher',
@@ -171,6 +297,10 @@ export const education = [
 
 export const skills = [
   {
+    group: 'LLMs & NLP',
+    items: ['Hugging Face Transformers', 'Prompt engineering', 'LLM evaluation', 'LLM-as-a-judge'],
+  },
+  {
     group: 'Deep Learning & Computer Vision',
     items: ['PyTorch', 'Detectron2', 'Flask', 'Label Studio'],
   },
@@ -178,9 +308,19 @@ export const skills = [
     group: 'Web & Mobile Development',
     items: ['React', 'React Native', 'Swift', 'Node.js'],
   },
+  {
+    group: 'Cyber Security',
+    items: ['Networking (TCP/IP)', 'FortiGate', 'Firewall policies', 'Applied cryptography', 'VMware'],
+  },
 ]
 
 export const certificates = [
+  {
+    name: 'Cyber Security School',
+    org: 'Coderspace',
+    year: 'In progress',
+    note: 'Started December 2026, weekly hands-on labs',
+  },
   {
     name: 'Computational Neuroscience',
     org: 'Neuromatch Academy',
