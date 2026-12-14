@@ -25,6 +25,33 @@ export const blog = {
         'A weekly log from the cyber security certificate program I am working through. One entry per week: what the material covered, what I actually built or broke, and what I had to go back and reread.',
       entries: [
         {
+          id: 'week-02',
+          week: 'Week 02',
+          date: '13 December 2026',
+          title: 'Red team basics, Linux, and getting hooked on wargames',
+          draft: false,
+          body: [
+            'This week was full of information and I’m not sure if I really kept up with all of it. But it’s ok, I got this.',
+
+            { heading: 'Red team fundamentals and Linux' },
+            'We started with the fundamentals for red team. After going into theory and attack types, Linux was the first thing we started learning. I’d say I’m pretty experienced with using the terminal/bash (not so much with PowerShell), so it was rather easy to follow. This course reminded me to upload some projects I’d done during my uni days and MSc, so it was nice to finally upload them. I’d made a Linux clone in C during one of my uni classes and I still remember the struggles I went through just to separate the user input into chunks… Fun days…',
+            'Which brings me to learning anything these days. It was already hard to learn something before (commands, how to use them, etc.), but now with AI agents it’s even harder. And no, by hard I don’t mean it literally but mentally. The thought of “I can just ask Claude to do this” is just so strong that it kind of takes away the motivation to learn anything. This was primarily the reason I started cyber security as well, because coding just doesn’t feel the same anymore and it was my favorite part of the job. You can say that I started this just to feel something…',
+            'ANYWAY, moving on from the existential crisis, I think moving through the terminal is one of the things every computer person likes because it just looks cool!! Look at me, I’m communicating with my PC without a GUI (… sort of). I’m a computer whisperer. So yeah, I revised most of the common commands thanks to this week’s course, though as with everything we learn, nothing is persistent unless constant repetition is present. Unfortunately this week I was lacking in the demonstrating part, meaning I didn’t really type the commands on my own computer… well, I downloaded VirtualBox and installed Kali, but those are hardly relevant.',
+
+            { heading: 'Playing the games' },
+            'After the lessons, I finally had time to look up the websites our instructors have been talking about! I started with TryHackMe, and this was the feeling I was looking for! It was so much fun. I started with the intro course and it was rather easy, but I’m guessing it only gets better from here. Unfortunately the free version was pretty quick to end, so I had to stop.',
+            'I didn’t stop though, and went to my next destination: OverTheWire’s starter game, Bandit. It’s a very cool concept. You connect to their servers through SSH and find the passwords to proceed to the next level. The password is hidden in files in a way that you have to use Linux commands to reach it. I’m on level 13 or so, and it’s been really fun.',
+            {
+              image: {
+                src: 'blog-media/overthewire-bandit.png',
+                alt: 'Split screen: the OverTheWire Bandit level 11 to 12 page in a browser on the left, and a terminal connected over SSH to the Bandit server on the right.',
+                caption: '(and yes, I’ve been using my terminal like this for a long time)',
+              },
+            },
+            'So yeah, I think I’ll continue with these fun interactive games to develop myself. I’m still not sure if this is a field I want to pursue in my career, but it’s been fun to explore.',
+          ],
+        },
+        {
           id: 'week-01',
           week: 'Week 01',
           date: '6 December 2026',
