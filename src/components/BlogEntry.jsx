@@ -2,6 +2,25 @@ import { ArrowUpRight, ArrowLeft } from './Icons'
 
 const BASE = import.meta.env.BASE_URL
 
+// Turns bare URLs inside a paragraph into links, leaving the text untouched.
+function linkify(text) {
+  return text.split(/(https?:\/\/[^\s,)]+)/g).map((part, i) =>
+    /^https?:\/\//.test(part) ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="link-underline font-medium text-ink transition-colors hover:text-accent"
+      >
+        {part.replace(/^https?:\/\//, '')}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
+
 // Renders one entry's body array (paragraphs, headings, lists, quotes, images, links).
 export function Body({ body }) {
   return (
@@ -10,7 +29,7 @@ export function Body({ body }) {
         if (typeof item === 'string') {
           return (
             <p key={i} className="max-w-2xl leading-relaxed text-ink-2">
-              {item}
+              {linkify(item)}
             </p>
           )
         }

@@ -25,6 +25,34 @@ export const blog = {
         'A weekly log from the cyber security certificate program I am working through. One entry per week: what the material covered, what I actually built or broke, and what I had to go back and reread.',
       entries: [
         {
+          id: 'week-03',
+          week: 'Week 03',
+          date: '23 December 2026',
+          title: 'A lot of tools & AI Safety',
+          draft: false,
+          body: [
+            'This week was… full of information. There are just so many tools that need to be learned. It is a little bit different from what I’m used to, and to be honest learning a lot of tools at once is not that fun. As with everything it is probably easier to learn them as you practice and encounter scenarios where you would need them but currently, I’m just piling information in my brain. Before talking about what excites me more; let me quickly go through what I’ve learned.',
+            'Nmap seems to be the very fundamental tool that does a lot of things. It scans for hosts, collects information. It is important to remember the returning values though. Thankfully enough I really liked my Computer Networks lesson and pretty much remember the 3-way-handshake & SYN/ACK results.',
+            'Active and passive scanning are important concepts; active means you may be detected as you are sending a request to the destination while passive means you’re just scanning without leaving a trace.',
+            'Burp Suite is another tool that you will hear about often. It is an application that scans and saves the actions when you are testing a host’s security.',
+            'Metasploit is another tool that exploits vulnerabilities. Meterpreter is its most popular payload, it creates sessions in the destination for file operations.',
+            'What I realized in Cyber Security is reporting/logging is also very important which I like. Everything needs to be recorded to make things easier. Every vulnerability has priority, EPSS, date, name etc. One thing I don’t like is I feel like I’m walking on eggshells while trying something because I might be doing something illegal.',
+
+            { heading: 'AI Safety' },
+            'While I was looking more into Cyber Security, AI Safety was one of the most popular subtopics in the area. There are a lot of research opportunities regarding this topic, so I naturally got interested. It is rather a new field with the development of AI agents, but you can immediately see why it’s become popular.',
+            'It focuses on how LLMs & AI agents can be exploited. It is mainly with prompt injection, and I find it very fun. I remember when I was very young there were chatbots in MSN, and I would always try to get different answers from them. Kinda reminds me of that.',
+            'I discovered a website, https://play.lakera.ai/agent-breaker, it has games where you have to prompt inject LLMs to get the attack objectives. It was harder than I thought at first so I ran to my favorite AI assistant (Claude) and complained about it. So for starters we played another version of the game with a Guard & Password where I try to ask the guard questions related to the password without making it obvious. I actually thought I would be better at this considering I have some background knowledge on LLMs mathematically, but no. It kind of needed some rewiring in my brain but I got there. After practicing with Claude, I went back and tried the agent breaker game again & I definitely got better. It was so much fun. I realize that the LLMs have some kind of safeguards, some blacklisted words so you have to go around them. Well, while talking about these my model on Claude got downgraded because of the topic but it’s ok. I also played games with Claude where we roleplayed I was pentesting websites. I definitely recommend it!',
+            'Here’s a part from our game:',
+            {
+              image: {
+                src: 'blog-media/pentest-roleplay.png',
+                alt: 'A chat with Claude roleplaying a penetration test of a fictional site, byteblog.site: opening the admin URL directly gets bounced to the login, then a guessed admin / 123456 returns the same generic error, which Claude explains blocks username enumeration.',
+              },
+            },
+            'During the week we had a Capture the Flag demo in school which was very nice. It showed me the steps clearly. I think I will look for more games where I can improve this skill as it seems to be the most fun to look for vulnerabilities.',
+          ],
+        },
+        {
           id: 'week-02',
           week: 'Week 02',
           date: '13 December 2026',
