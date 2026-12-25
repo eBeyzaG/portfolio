@@ -83,7 +83,7 @@ export const apps = [
     tags: ['React Native', 'iOS', 'Android'],
     platforms: 'iOS 15.1+ · Android',
     links: [
-      { label: 'Website', href: 'https://att-app.com' },
+      { label: 'Website', href: 'https://att-app.web.app' },
       {
         label: 'App Store',
         href: 'https://apps.apple.com/tr/app/att-app-etraf%C4%B1nla-payla%C5%9F/id6737511116',
